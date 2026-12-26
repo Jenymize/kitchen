@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Моя кухня</title>
+<meta name="claude:search" content="Личная кухня на русском: рецепты быстрых завтраков, основных блюд и перекусов с белком и клетчаткой, план на неделю с готовкой на два дня, отметки «люблю», «ем» и «не ем» по продуктам, список покупок и чат о еде. Можно менять блюда, отмечать любимые, спросить чат по фото продуктов и сохранить его рецепт. Лососёвый фон и нарисованные тарелки. Книга рецептов, meal planner, recipe box.">
+<meta name="robots" content="noindex"><meta property="og:title" content="Моя кухня"><meta property="og:description" content="Быстрые рецепты с белком, план на неделю и список покупок под твои продукты"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f4a083'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f7a81b'/%3E%3C/svg%3E"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1210);--ink:light-dark(#2b1210,#ffeee6);--soft:light-dark(#77504a,#d3aca0);--hero:light-dark(#ff9b7d,#6d2a20);--tint:light-dark(#ffe9e1,#33201c);--line:light-dark(#efcfc4,#54352e);--leaf:light-dark(#2f6b2c,#a5d67d);--onleaf:light-dark(#fff,#16240f);--sun:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(32px,5.4vw,50px)/1.05 "Dela Gothic One","Golos Text",sans-serif;margin:0;text-wrap:balance}
+h3{font-size:18px;line-height:1.25;margin:0}p{margin:0}
+[hidden],.solo .ask,.solo .talk>div,.solo .nochat,.solo #addown,.solo [data-vary]{display:none!important}
+.solo .talk{max-width:420px;grid-template-columns:minmax(0,1fr)}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+nav{background:var(--hero);position:sticky;top:0;z-index:5}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav a{flex:none;padding:10px 13px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.file{min-height:44px;border:1.5px solid currentColor;background:none;border-radius:99px;padding:8px 16px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button.go{background:var(--leaf);border-color:var(--leaf);color:var(--onleaf)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:9px 12px;font-size:16px;width:100%}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--leaf);flex:none;margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hero{background:var(--hero);padding-block:clamp(16px,3vw,36px) clamp(28px,4vw,52px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
+.sum{font-size:17px;flex:0 1 330px}.sum b{font-size:28px;line-height:1.1}
+.bar{height:12px;border-radius:9px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--leaf);border-radius:9px}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(12px,3vw,40px);margin-top:20px}
+.plates article{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pic{border:0;padding:0;border-radius:50%;width:100%;max-width:330px;display:block}
+.pic svg{display:block;width:100%;height:auto}
+.plates .acts{margin-top:auto}.slot.left svg{opacity:.45}.next{background:var(--tint);border-radius:16px;padding:12px 16px}
+.main{padding-block:clamp(24px,4vw,48px)}
+.main h2{margin-bottom:14px}
+.ask{background:var(--sun);color:#2b1210;padding-block:clamp(24px,4vw,44px)}
+.ask h2{font-size:clamp(26px,4vw,38px);margin-bottom:14px}.ask button{border-color:#2b1210}
+.lead{color:var(--soft);max-width:66ch;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:16px;margin-top:20px}
+.card{background:var(--tint);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card .pic{max-width:190px;margin:auto}.card .row{margin-top:auto;justify-content:space-between}
+.meta{color:var(--soft);font-size:15px}.meta b{color:var(--leaf)}
+.like{width:44px;padding:0;border:0}.like svg{width:26px;fill:none;stroke:currentColor;stroke-width:2}.like[aria-pressed=true]{background:none;color:light-dark(#d2331f,#ff8a70)}.like[aria-pressed=true] svg{fill:currentColor}
+.filters{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:10px}
+.day{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:12px 20px;padding-block:14px;border-top:1.5px solid var(--line);align-items:start}
+.day.now{background:var(--tint);border-radius:18px;padding-inline:12px;margin-inline:-12px}
+.slot{display:grid;grid-template-columns:58px 1fr;gap:4px 10px;align-items:center}
+.slot small{font-size:14px;color:var(--soft);display:block}.slot .nm{border:0;padding:0;text-align:start;border-radius:6px;font-weight:500;line-height:1.25;justify-content:start}
+.slot .row{grid-column:1/-1}.slot .row button{padding:4px 12px;font-size:14px;border-color:var(--line)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-block:18px 22px}
+.checks div{background:var(--tint);border-radius:18px;padding:14px}.checks b{display:block;font-size:26px;line-height:1.15}.checks small{font-size:14px;color:var(--soft)}
+.shop{columns:3 270px;column-gap:36px;margin-top:18px}.shop section{break-inside:avoid;margin-bottom:22px}
+.shop label{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}.shop span{margin-inline-start:auto;color:var(--soft);white-space:nowrap}.shop label:has(:checked){opacity:.5;text-decoration:line-through}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+#log{display:grid;gap:12px;margin-bottom:14px}
+.msg{padding:12px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:92%;background:var(--tint);justify-self:start}.msg.me{background:var(--hero);justify-self:end}.msg button{margin-top:10px;background:var(--bg)}
+.compose{position:sticky;bottom:0;background:var(--bg);padding-block:10px}.compose textarea{resize:vertical;margin-bottom:8px;display:block}
+.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.file:focus-within{outline:3px solid var(--sun)}
+.talk form.set{display:grid;gap:14px;background:var(--tint);padding:18px;border-radius:22px}.set label{font-weight:500}.set small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+dialog{border:0;border-radius:26px;background:var(--bg);color:var(--ink);width:min(780px,calc(100% - 20px));max-height:92dvh;padding:clamp(16px,3vw,30px)}dialog::backdrop{background:#1d1210b0}
+.det{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px 28px}.det h2{font-size:clamp(24px,4vw,34px)}.det ul{list-style:none;padding:0;margin:8px 0}.det li{padding:6px 0}.det ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.det ol{padding-inline-start:22px;margin:8px 0}
+.step{display:flex;align-items:center;gap:8px}.step button{width:44px;padding:0}
+.place{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:16px}
+#flist{columns:2 420px;column-gap:44px;margin-top:20px}#flist section{margin-bottom:30px}.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;break-after:avoid}.fh h3{font-size:20px}.fh button{font-size:14px;border-color:var(--line);flex:none}
+.fr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);break-inside:avoid}.fr>span{flex:1 1 130px;font-weight:500}.fr div{display:flex;gap:4px;flex:none}.fr button{padding:4px 11px;font-size:14px;border-color:var(--line)}
+.fr [data-fs=l][aria-pressed=true]{background:#d2331f;border-color:#d2331f;color:#fff}.fr [data-fs=e][aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:var(--onleaf)}.fr [data-fs=b][aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2b1210}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:18px;padding:8px 18px;z-index:20;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100% - 24px);min-height:48px}
+footer{color:var(--soft);font-size:14px;padding-block:8px 36px}footer p{max-width:80ch}
+@media(max-width:860px){.day{grid-template-columns:repeat(3,minmax(0,1fr))}.day>h3{grid-column:1/-1}}
+@media(max-width:820px){.talk,.det{grid-template-columns:minmax(0,1fr)}.det .pic{max-width:210px;margin:auto}}
+@media(max-width:560px){.plates{grid-template-columns:minmax(0,1fr);gap:14px}.plates article{display:grid;grid-template-columns:128px 1fr;text-align:start;gap:2px 14px;justify-items:start}.plates .pic{grid-row:1/5}.day{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:minmax(0,1fr)}.place{grid-template-columns:1fr 1fr}.place button{grid-column:1/-1}nav .in{padding-inline:5px;gap:0;justify-content:space-between}nav a{padding:12px 5px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.pic svg{transition:transform .25s}.pic:hover svg{transform:rotate(8deg)}}
+</style></head><body>
+<nav aria-label="Разделы"><div class="in"><a href="#today">Сегодня</a><a href="#week">Неделя</a><a href="#recipes">Рецепты</a><a href="#food">Продукты</a><a href="#shop">Покупки</a><a href="#chat" id="navchat">Чат</a></div></nav>
+<main>
+<div data-v="today"><section class="hero"><div class="in"><div class="head"><h1 id="dayname">Сегодня</h1><div class="sum" id="sum"></div></div><p id="hello" hidden style="margin:14px 0 20px">План пока общий. <a href="#food" style="color:inherit;font-weight:700">Отметь, что ты ешь</a>, и он подстроится под тебя.</p><div class="plates" id="plates"></div></div></section>
+<section class="ask"><div class="in"><h2>Хочется другого?</h2><div class="row" id="quick"></div></div></section></div>
+<section class="main in" data-v="week" hidden><h2>План на неделю</h2><div class="row"><button class="go" id="remix">Собрать другую неделю</button><label for="cook">Основное блюдо готовлю</label><select id="cook" style="width:150px"><option value="2">на два дня</option><option value="1">каждый день</option></select></div><div class="checks" id="checks"></div><div id="days"></div></section>
+<section class="main in" data-v="recipes" hidden><h2>Рецепты</h2><div class="filters"><input id="q" type="search" placeholder="Блюдо или продукт" aria-label="Поиск"><select id="has" aria-label="С продуктом"></select></div><div class="row" id="chips"></div><div class="row" id="hid" style="margin-top:12px"><span class="meta" id="hidn"></span><button id="showno">Показать их</button></div><div class="cards" id="cards"></div></section>
+<section class="main in" data-v="food" hidden><h2>Что я ем</h2><p class="lead">Отмечай по группе за раз, всё сохраняется само. С тем, что «не ем», блюда пропадут из плана и рецептов. То, что «люблю», будет попадаться чаще.</p><div class="sum"><span id="fcount"></span><div class="bar"><i id="fbar"></i></div></div><div class="filters" style="margin-top:16px"><input id="fq" type="search" placeholder="Найти продукт" aria-label="Найти продукт"><select id="fview" aria-label="Показать"><option value="">Все продукты</option><option value="0">Ещё не отмечено</option><option value="l">Люблю</option><option value="e">Ем</option><option value="n">Не ем</option><option value="b">Покупаю</option></select></div><form id="fadd" class="filters"><input id="fnew" placeholder="Чего нет в списке" aria-label="Новый продукт"><button>Добавить</button></form><div id="flist"></div><h3 style="margin-top:36px">Перенести на другое устройство</h3><p class="lead">Скопируй свои отметки и план здесь, а на другом телефоне или компьютере вставь их в поле и нажми «Вставить». То, что там было отмечено, заменится.</p><div class="row"><button id="xcopy">Скопировать мои данные</button></div><div class="filters" style="margin-top:12px"><textarea id="xbox" rows="1" aria-label="Скопированные данные" placeholder="Вставь сюда скопированное"></textarea><button id="xload">Вставить</button></div></section>
+<section class="main in" data-v="shop" hidden><h2>Покупки на неделю</h2><p class="lead">Список собран из плана. Отметь то, что уже есть дома.</p><div class="row"><label for="people">На сколько человек</label><select id="people" style="width:80px"><option>1<option>2<option>3<option>4</select><button id="copy">Скопировать список</button><button id="clear">Снять отметки</button></div><div class="shop" id="list"></div></section>
+<section class="main in" data-v="chat" hidden><h2 id="chath">Чат о еде</h2><div class="talk"><div><div id="log" aria-live="polite"></div><div class="row" id="starters"></div><form class="compose" id="form"><textarea id="box" rows="2" aria-label="Сообщение" placeholder="Есть креветки, картошка и полчаса"></textarea><div class="row"><button class="go" id="send">Спросить</button><button type="button" id="stop" hidden>Остановить</button><label class="file" id="photo" hidden><input id="file" type="file" accept="image/jpeg,image/png,image/webp"><span id="fname">Фото корзины</span></label><button type="button" id="wipe">Очистить чат</button></div></form></div>
+<form class="set" id="set"><h3 id="seth">Что чат знает обо мне</h3><label>Цель по белку, г в день<input id="goal" type="number" min="30" max="250" inputmode="numeric"><small>90 г стоит для примера, поставь свою</small></label><label class="nochat">Аллергии и ограничения<input id="avoid" placeholder="Пока ничего не указано"><small>Учитывает только чат, план и рецепты не фильтруются</small></label><label class="nochat">Где я сейчас<input id="place" placeholder="Страна или город"><small>Чтобы чат советовал местные продукты</small></label><label class="nochat">О моей еде<textarea id="about" rows="3" placeholder="Например: люблю супы, завтракаю поздно"></textarea></label><p class="nochat">Любимые продукты и то, что ты не ешь, чат берёт из раздела <a href="#food" style="color:inherit">Продукты</a>.</p></form></div></section>
+</main>
+<footer class="in"><p>Белок, калории и клетчатка посчитаны по средним значениям продуктов. Точные цифры смотри на упаковке, особенно у веганского мяса. <span id="save"></span></p></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
+<script src="data.js"></script><script src="food.js"></script><script src="app.js"></script></body></html>
